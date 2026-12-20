@@ -12,7 +12,13 @@
         <dependency><groupId>co.com.pragma</groupId><artifactId>ports</artifactId></dependency>
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter</artifactId></dependency>
         <!-- Modelo de mensajes ISO 20022 (Apache-2.0). Version en el pom raiz (prowide-iso20022.version). -->
-        <dependency><groupId>com.prowidesoftware</groupId><artifactId>pw-iso20022</artifactId></dependency>
+        <!-- Prowide trae com.sun.xml.bind:jaxb-impl/jaxb-core; Spring MVC ya trae la implementacion de Glassfish.
+             Se usa una sola (Glassfish) para no empaquetar dos jaxb-core-4.0.x.jar con el mismo nombre. -->
+        <dependency>
+            <groupId>com.prowidesoftware</groupId><artifactId>pw-iso20022</artifactId>
+            <exclusions><exclusion><groupId>com.sun.xml.bind</groupId><artifactId>*</artifactId></exclusion></exclusions>
+        </dependency>
+        <dependency><groupId>org.glassfish.jaxb</groupId><artifactId>jaxb-runtime</artifactId><scope>runtime</scope></dependency>
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
         <dependency><groupId>net.jqwik</groupId><artifactId>jqwik</artifactId><scope>test</scope></dependency>
     </dependencies>
