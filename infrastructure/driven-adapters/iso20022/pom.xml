@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent><groupId>co.com.pragma</groupId><artifactId>accounts-service</artifactId><version>1.0.0</version><relativePath>../../../pom.xml</relativePath></parent>
+    <artifactId>iso20022</artifactId>
+    <name>driven-adapter-iso20022</name>
+    <description>Perfil ISO 20022 (opcional, borrable): adaptador camt.053 (v13 por defecto, v08). Para quitarlo: borrar este modulo y su &lt;module&gt; en el pom raiz (ver docs/profiles.md).</description>
+    <dependencies>
+        <dependency><groupId>co.com.pragma</groupId><artifactId>model</artifactId></dependency>
+        <dependency><groupId>co.com.pragma</groupId><artifactId>ports</artifactId></dependency>
+        <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter</artifactId></dependency>
+        <!-- Modelo de mensajes ISO 20022 (Apache-2.0). Version en el pom raiz (prowide-iso20022.version). -->
+        <dependency><groupId>com.prowidesoftware</groupId><artifactId>pw-iso20022</artifactId></dependency>
+        <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
+        <dependency><groupId>net.jqwik</groupId><artifactId>jqwik</artifactId><scope>test</scope></dependency>
+    </dependencies>
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <!-- XSD oficiales de camt.053 (v13 y v08): fuente unica en contracts/iso20022 (sha256 en SOURCE);
+                 se copian al classpath del modulo bajo iso20022/xsd/. No se duplican en src/main/resources. -->
+            <resource>
+                <directory>${project.basedir}/../../../contracts/iso20022</directory>
+                <targetPath>iso20022/xsd</targetPath>
+                <includes>
+                    <include>camt.053.001.*.xsd</include>
+                </includes>
+            </resource>
+        </resources>
+    </build>
+</project>

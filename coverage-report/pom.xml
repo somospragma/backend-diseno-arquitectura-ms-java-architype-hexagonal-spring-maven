@@ -28,6 +28,23 @@
         <dependency><groupId>co.com.pragma</groupId><artifactId>app-service</artifactId></dependency>
     </dependencies>
 
+    <!-- Perfiles opcionales: se agregan SOLO si el modulo existe (profile:bian / profile:iso20022). -->
+    <profiles>
+        <profile>
+            <id>bian</id>
+            <activation><file><exists>${basedir}/../infrastructure/entry-points/bian-api/pom.xml</exists></file></activation>
+            <dependencies>
+                <dependency><groupId>co.com.pragma</groupId><artifactId>bian-api</artifactId></dependency>
+            </dependencies>
+        </profile>
+        <profile>
+            <id>iso20022</id>
+            <activation><file><exists>${basedir}/../infrastructure/driven-adapters/iso20022/pom.xml</exists></file></activation>
+            <dependencies>
+                <dependency><groupId>co.com.pragma</groupId><artifactId>iso20022</artifactId></dependency>
+            </dependencies>
+        </profile>
+    </profiles>
     <build>
         <plugins>
             <!-- Copia las clases COMPILADAS de cada modulo (los mismos .class que
@@ -50,6 +67,9 @@
                                 <resource><directory>${project.basedir}/../infrastructure/helpers/target/classes</directory></resource>
                                 <resource><directory>${project.basedir}/../infrastructure/entry-points/rest/target/classes</directory></resource>
                                 <resource><directory>${project.basedir}/../infrastructure/entry-points/grpc/target/classes</directory></resource>
+                                <!-- Perfiles opcionales: si el modulo no existe, el directorio se omite. -->
+                                <resource><directory>${project.basedir}/../infrastructure/entry-points/bian-api/target/classes</directory></resource>
+                                <resource><directory>${project.basedir}/../infrastructure/driven-adapters/iso20022/target/classes</directory></resource>
                                 <resource><directory>${project.basedir}/../infrastructure/driven-adapters/persistence/target/classes</directory></resource>
                                 <resource><directory>${project.basedir}/../infrastructure/driven-adapters/external-service-client-api/target/classes</directory></resource>
                                 <resource><directory>${project.basedir}/../infrastructure/driven-adapters/dynamodb-persistence/target/classes</directory></resource>

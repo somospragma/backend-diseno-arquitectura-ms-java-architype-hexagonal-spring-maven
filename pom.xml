@@ -42,6 +42,12 @@
         <jacoco.version>0.8.12</jacoco.version>
         <pitest.version>1.19.0</pitest.version>
         <pitest-junit5.version>1.2.3</pitest-junit5.version>
+        <!-- Property-based testing (jqwik) y perfiles opcionales -->
+        <jqwik.version>1.10.2</jqwik.version>
+        <!-- pw-iso20022 SRU2025-10.4.0: verificada en Maven Central; su jar contiene MxCamt05300113 y MxCamt05300108 (camt.053 v13 y v08). Misma version en Gradle y Maven.
+             Si CI no la resuelve, actualizar a la ultima SRU de https://central.sonatype.com/artifact/com.prowidesoftware/pw-iso20022 -->
+        <prowide-iso20022.version>SRU2025-10.4.0</prowide-iso20022.version>
+        <snakeyaml.version>2.4</snakeyaml.version>
         <owasp.version>12.1.0</owasp.version>
 
         <!-- Gate de cobertura del artefacto -->
@@ -55,6 +61,8 @@
         <module>infrastructure/helpers</module>
         <module>infrastructure/entry-points/rest</module>
         <module>infrastructure/entry-points/grpc</module>
+        <!-- profile:bian (opcional, borrable: ver docs/profiles.md) -->
+        <module>infrastructure/entry-points/bian-api</module>
         <module>infrastructure/driven-adapters/persistence</module>
         <module>infrastructure/driven-adapters/external-service-client-api</module>
         <module>infrastructure/driven-adapters/dynamodb-persistence</module>
@@ -64,6 +72,8 @@
         <module>infrastructure/driven-adapters/sns-publisher</module>
         <module>infrastructure/driven-adapters/kafka-messaging</module>
         <module>infrastructure/driven-adapters/sqs-consumer</module>
+        <!-- profile:iso20022 (opcional, borrable: ver docs/profiles.md) -->
+        <module>infrastructure/driven-adapters/iso20022</module>
         <module>application/app-service</module>
         <module>coverage-report</module>
     </modules>
@@ -127,12 +137,16 @@
             <dependency><groupId>co.com.pragma</groupId><artifactId>sns-publisher</artifactId><version>${project.version}</version></dependency>
             <dependency><groupId>co.com.pragma</groupId><artifactId>kafka-messaging</artifactId><version>${project.version}</version></dependency>
             <dependency><groupId>co.com.pragma</groupId><artifactId>sqs-consumer</artifactId><version>${project.version}</version></dependency>
+            <dependency><groupId>co.com.pragma</groupId><artifactId>bian-api</artifactId><version>${project.version}</version></dependency>
+            <dependency><groupId>co.com.pragma</groupId><artifactId>iso20022</artifactId><version>${project.version}</version></dependency>
             <dependency><groupId>co.com.pragma</groupId><artifactId>app-service</artifactId><version>${project.version}</version></dependency>
 
             <dependency><groupId>org.jspecify</groupId><artifactId>jspecify</artifactId><version>${jspecify.version}</version></dependency>
             <dependency><groupId>org.mapstruct</groupId><artifactId>mapstruct</artifactId><version>${mapstruct.version}</version></dependency>
             <dependency><groupId>net.logstash.logback</groupId><artifactId>logstash-logback-encoder</artifactId><version>${logstash-encoder.version}</version></dependency>
             <dependency><groupId>org.springdoc</groupId><artifactId>springdoc-openapi-starter-webmvc-ui</artifactId><version>${springdoc.version}</version></dependency>
+            <dependency><groupId>net.jqwik</groupId><artifactId>jqwik</artifactId><version>${jqwik.version}</version><scope>test</scope></dependency>
+            <dependency><groupId>com.prowidesoftware</groupId><artifactId>pw-iso20022</artifactId><version>${prowide-iso20022.version}</version></dependency>
             <dependency><groupId>com.tngtech.archunit</groupId><artifactId>archunit-junit5</artifactId><version>${archunit.version}</version><scope>test</scope></dependency>
         </dependencies>
     </dependencyManagement>
