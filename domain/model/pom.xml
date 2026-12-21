@@ -6,9 +6,26 @@
     <parent><groupId>co.com.pragma</groupId><artifactId>accounts-service</artifactId><version>1.0.0</version><relativePath>../../pom.xml</relativePath></parent>
     <artifactId>model</artifactId>
     <name>domain-model</name>
-
+    <!-- Java puro + JSpecify: SIN Lombok, Spring ni JPA en el dominio. -->
     <dependencies>
         <dependency><groupId>org.jspecify</groupId><artifactId>jspecify</artifactId></dependency>
-        <dependency><groupId>org.projectlombok</groupId><artifactId>lombok</artifactId><version>${lombok.version}</version><scope>provided</scope></dependency>
+        <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>
+        <!-- pitest-junit5-plugin usa el launcher del proyecto (alineado con JUnit del BOM de Boot) -->
+        <dependency><groupId>org.junit.platform</groupId><artifactId>junit-platform-launcher</artifactId><scope>test</scope></dependency>
+        <dependency><groupId>net.jqwik</groupId><artifactId>jqwik</artifactId><scope>test</scope></dependency>
     </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <configuration>
+                    <targetClasses><param>co.com.pragma.accounts.model.*</param></targetClasses>
+                    <targetTests><param>co.com.pragma.accounts.model.*</param></targetTests>
+                    <!-- Los tests de propiedades (jqwik) corren en `test`; PIT usa los tests por ejemplo. -->
+                    <excludedTestClasses><param>*PropertiesTest</param></excludedTestClasses>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

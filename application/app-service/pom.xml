@@ -39,6 +39,23 @@
         <dependency><groupId>com.h2database</groupId><artifactId>h2</artifactId><scope>test</scope></dependency>
     </dependencies>
 
+    <!-- Perfiles opcionales: se componen SOLO si el modulo existe (profile:bian / profile:iso20022). -->
+    <profiles>
+        <profile>
+            <id>bian</id>
+            <activation><file><exists>${basedir}/../../infrastructure/entry-points/bian-api/pom.xml</exists></file></activation>
+            <dependencies>
+                <dependency><groupId>co.com.pragma</groupId><artifactId>bian-api</artifactId></dependency>
+            </dependencies>
+        </profile>
+        <profile>
+            <id>iso20022</id>
+            <activation><file><exists>${basedir}/../../infrastructure/driven-adapters/iso20022/pom.xml</exists></file></activation>
+            <dependencies>
+                <dependency><groupId>co.com.pragma</groupId><artifactId>iso20022</artifactId></dependency>
+            </dependencies>
+        </profile>
+    </profiles>
     <build>
         <finalName>accounts-service</finalName>
         <plugins>
