@@ -50,7 +50,7 @@
              Si CI no la resuelve, actualizar a la ultima SRU de https://central.sonatype.com/artifact/com.prowidesoftware/pw-iso20022 -->
         <prowide-iso20022.version>SRU2025-10.4.0</prowide-iso20022.version>
         <snakeyaml.version>2.4</snakeyaml.version>
-        <owasp.version>12.1.0</owasp.version>
+        <owasp.version>13.1.0</owasp.version>
 
         <!-- Gate de cobertura del artefacto -->
         <coverage.min>0.90</coverage.min>
